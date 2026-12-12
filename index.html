@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Movie Ticket Booking</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #222;
+  color: white;
+  text-align: center;
+}
+
+.container {
+  background: #444;
+  width: 300px;
+  margin: 70px auto;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+select, input, button {
+  width: 90%;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 5px;
+}
+
+button {
+  background: orange;
+  border: none;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Movie Ticket Booking</h2>
+
+<form onsubmit="bookTicket(event)">
+
+<select id="movie">
+<option>Leo</option>
+<option>Dragon</option>
+<option>GOAT</option>
+<option>Vikram</option>
+</select>
+
+<input type="text" id="name"
+placeholder="Enter Your Name" required>
+
+<input type="number" id="tickets"
+placeholder="Number of Tickets"
+min="1" required>
+
+<button type="submit">Book Ticket</button>
+
+</form>
+
+<h3 id="result"></h3>
+
+</div>
+
+<script>
+function bookTicket(event) {
+
+event.preventDefault();
+
+let movie = document.getElementById("movie").value;
+let name = document.getElementById("name").value;
+let tickets = document.getElementById("tickets").value;
+
+document.getElementById("result").innerHTML =
+"Booking Successful!<br>" +
+"Name: " + name + "<br>" +
+"Movie: " + movie + "<br>" +
+"Tickets: " + tickets;
+
+}
+</script>
+
+</body>
+</html>
